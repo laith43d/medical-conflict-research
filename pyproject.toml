@@ -1,0 +1,27 @@
+[project]
+name = "medicine-conflict-checker"
+version = "0.1.0"
+description = "A Flask API that checks for conflicts between multiple medicines using DSPy and Google Gemini"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0.0",
+    "dspy-ai>=2.4.0",
+    "pydantic>=2.0.0",
+    "google-generativeai>=0.3.0",
+    "flasgger>=0.9.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+only-include = ["app.py", "config.py", "conflict_checker.py", "models.py"]
