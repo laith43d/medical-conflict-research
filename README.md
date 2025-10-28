@@ -14,6 +14,30 @@ A demonstration Flask API that checks for potential conflicts between multiple m
 
 ## Setup
 
+### Option 1: Docker (Recommended)
+
+The easiest way to run the application is using Docker:
+
+1. Copy the environment file and add your API key:
+```bash
+cp .env.example .env
+# Edit .env and add your GOOGLE_API_KEY
+```
+
+2. Run with Docker Compose:
+```bash
+docker compose up -d
+```
+
+3. Access the interactive API documentation:
+```
+http://localhost:5001/api/docs
+```
+
+For detailed Docker deployment instructions, see [DOCKER.md](DOCKER.md).
+
+### Option 2: Local Python Installation
+
 1. Install dependencies:
 ```bash
 pip install -e .
